@@ -1,0 +1,4 @@
+obj/
+*.sav
+*.ram
+__pycache__/

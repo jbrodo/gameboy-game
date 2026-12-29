@@ -1,5 +1,5 @@
 /* GENERATO da tools/make_music.py: non modificare a mano.
-   Musiche originali, CC0. */
+   Musiche originali, CC BY-NC-SA 4.0 (vedi LICENSE.md). */
 #include "music.h"
 
 const uint16_t note_freq[] = {

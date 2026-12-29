@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera src/music_data.c dagli spartiti qui sotto:  python3 tools/make_music.py
 
-Musiche originali scritte per questo gioco, rilasciate in CC0 (vedi MUSICA.md).
+Musiche originali scritte per questo gioco, CC BY-NC-SA 4.0 (vedi LICENSE.md).
 
 Melodia: NOTA:durata, in terzine di semiminima (3 = un quarto, 2+1 = coppia swing).
 r = pausa. Una battuta di 4/4 vale 12, una di 3/4 vale 9.
@@ -124,7 +124,7 @@ def main():
         return "".join("    " + ",".join(map(str, v[i:i + n])) + ",\n" for i in range(0, len(v), n))
     with open(os.path.join(root, "music_data.c"), "w") as f:
         f.write("/* GENERATO da tools/make_music.py: non modificare a mano.\n"
-                "   Musiche originali, CC0. */\n#include \"music.h\"\n\n")
+                "   Musiche originali, CC BY-NC-SA 4.0 (vedi LICENSE.md). */\n#include \"music.h\"\n\n")
         f.write("const uint16_t note_freq[] = {\n" + rows(freqs, 12) + "};\n\n")
         f.write("const uint8_t chord_notes[][3] = {\n")
         for n, (_, _, c) in CHORDS.items():

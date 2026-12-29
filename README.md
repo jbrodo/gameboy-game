@@ -39,8 +39,8 @@ ricominci l'ordine. Il livello raggiunto si salva nella cartuccia.
 
 ## Musica
 
-Due brani originali in stile jazz francese, scritti per questo gioco e rilasciati in
-[CC0](MUSICA.md): *Le quattro del mattino* (valzer musette, titolo e storia) e *Pane caldo*
+Due brani originali in stile jazz francese, scritti per questo gioco:
+*Le quattro del mattino* (valzer musette, titolo e storia) e *Pane caldo*
 (swing manouche, in cucina).
 
 ## Compilare
@@ -77,3 +77,9 @@ non su hardware reale.
 **Aggiungere un livello:** nuova voce in `levels[]` in `src/levels.c`. Se serve un prodotto
 nuovo, aggiungi il disegno in `make_tiles.py` e il nome nell'`enum` di `src/game.h`, nella stessa
 posizione. Limiti: 9 livelli e 128 tile di sfondo (91 già usati).
+
+## Licenza
+
+Copyright (c) 2026 jbrodo. Puoi giocare, studiare, modificare e condividere il gioco, ma **non
+venderlo**: codice sotto PolyForm Noncommercial 1.0.0, storia, grafica e musica sotto
+CC BY-NC-SA 4.0. Dettagli in [LICENSE.md](LICENSE.md).

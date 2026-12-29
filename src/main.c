@@ -17,6 +17,7 @@ static uint8_t title_screen(void) {
     uint8_t i, saved = save_load();
     uint8_t choice = saved ? 1 : 0;
 
+    music_play(&song_waltz);
     hide_sprites();
     clear_screen();
     DISPLAY_OFF;
@@ -39,7 +40,7 @@ static uint8_t title_screen(void) {
         put_tile(3, 13, choice == 0 ? '>' - 32 : 0);
         put_tile(3, 14, choice == 1 ? '>' - 32 : 0);
         next_frame();
-        if (saved && (keys_new & (J_UP | J_DOWN | J_SELECT))) {
+        if (saved && (keys_new & (J_UP | J_DOWN))) {
             choice ^= 1u;
             sfx_tick();
         }
@@ -56,6 +57,7 @@ static uint8_t title_screen(void) {
 
 /* true = riprova, false = torna al titolo */
 static bool game_over(void) {
+    music_play(&song_waltz);
     clear_screen();
     text_center(5, "IL FORNO SI SPEGNE");
     text_center(7, "...PER STASERA");

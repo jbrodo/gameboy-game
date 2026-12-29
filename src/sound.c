@@ -4,6 +4,7 @@ void sound_init(void) {
     NR52_REG = 0x80;
     NR50_REG = 0x77;
     NR51_REG = 0xFF;
+    music_init();
 }
 
 /* Nota sul canale 2. freq = 2048 - 131072 / Hz */
@@ -32,6 +33,7 @@ void sfx_error(void) { ch1(0x1D, 0xC3, 1000); }
 void sfx_tick(void)  { ch1(0x00, 0x51, 1923); }
 
 void sfx_knead(void) {              /* canale 4: rumore */
+    music_reserve_noise();
     NR41_REG = 0x20;
     NR42_REG = 0x91;
     NR43_REG = 0x63;
@@ -39,14 +41,18 @@ void sfx_knead(void) {              /* canale 4: rumore */
 }
 
 void jingle_win(void) {
+    music_pause();                  /* i jingle usano il canale 2 */
     note(1797); wait_frames(8);     /* do */
     note(1849); wait_frames(8);     /* mi */
     note(1881); wait_frames(8);     /* sol */
     note(1923); wait_frames(24);    /* do alto */
+    music_resume();
 }
 
 void jingle_lose(void) {
+    music_pause();
     note(1714); wait_frames(12);
     note(1650); wait_frames(12);
     note(1546); wait_frames(30);
+    music_resume();
 }

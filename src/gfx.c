@@ -29,6 +29,7 @@ void next_frame(void) {
     vsync();
     keys = joypad();
     keys_new = keys & (uint8_t)~old;
+    if (keys_new & J_SELECT) music_toggle();
 }
 
 void hide_sprites(void) {
@@ -79,6 +80,7 @@ void draw_station(uint8_t x, uint8_t y, uint8_t t) {
 void story_page(const char *s) {
     uint8_t x = 1, y = 2;
     bool fast = false;
+    music_play(&song_waltz);
     hide_sprites();
     clear_screen();
     while (*s) {

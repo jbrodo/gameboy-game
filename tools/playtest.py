@@ -171,6 +171,9 @@ def main():
             b.use(OVEN); b.bake(hit=False)
             assert b.var("lives") == 2, b.var("lives")
             b.tick(130); assert b.var("phase") == GATHER
+            b.press("select"); assert b.var("music_on") == 0
+            st = b.var("music_step"); b.tick(40); assert b.var("music_step") == st
+            b.press("select"); b.tick(40); assert b.var("music_step") != st
             b.press("start"); s = b.var("seconds"); b.tick(200)
             assert b.var("seconds") == s; b.press("start")
         if lv["cake"] and not i == 0:           # ordine sbagliato

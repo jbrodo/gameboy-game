@@ -15,12 +15,15 @@ $(ROM): $(OBJS)
 	$(LCC) $(LDFLAGS) -o $@ $(OBJS)
 	@mv -f dist/*.map dist/*.noi dist/*.ihx obj/ 2>/dev/null || true
 
-obj/%.o: src/%.c src/game.h src/tiles.h
+obj/%.o: src/%.c src/game.h src/tiles.h src/music.h
 	@mkdir -p obj
 	$(LCC) -Wa-l -c -o $@ $<
 
 tiles:
 	python3 tools/make_tiles.py
+
+music:
+	python3 tools/make_music.py
 
 test: $(ROM)
 	python3 tools/playtest.py
@@ -28,4 +31,4 @@ test: $(ROM)
 clean:
 	rm -rf obj
 
-.PHONY: all tiles test clean
+.PHONY: all tiles music test clean

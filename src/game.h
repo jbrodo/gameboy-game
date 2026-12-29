@@ -4,6 +4,7 @@
 #include <gb/gb.h>
 #include <stdint.h>
 #include <stdbool.h>
+#include "music.h"
 
 /* Stesso ordine delle icone in tools/make_tiles.py */
 enum {

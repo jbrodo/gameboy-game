@@ -362,8 +362,10 @@ static void update_bake(void) {
 }
 
 static void pause_game(void) {
+    music_pause();
     message("PAUSA");
     do next_frame(); while (!(keys_new & J_START));
+    music_resume();
     phase_message();
 }
 
@@ -377,6 +379,7 @@ bool play_level(uint8_t index) {
     anim = 0;
     hide_sprites();
     draw_kitchen(index);
+    music_play(&song_swing);
     start_order();
 
     while (lives && order_no < lv->orders) {
@@ -401,6 +404,7 @@ bool play_level(uint8_t index) {
         else if (phase == PH_BAKE) update_bake();
         else update_walk();
     }
+    music_stop();
     hide_sprites();
     return lives != 0;
 }

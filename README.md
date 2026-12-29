@@ -32,9 +32,16 @@ nell'ordine della ricetta e si mescola alternando sinistra e destra.
 | A | Prendi, posa, impasta, ferma la cottura |
 | B | Butta l'ingrediente in mano |
 | START | Pausa |
+| SELECT | Musica accesa / spenta |
 
 Ingrediente sbagliato: -5 secondi. Cottura sbagliata o tempo scaduto: perdi un cuore e
 ricominci l'ordine. Il livello raggiunto si salva nella cartuccia.
+
+## Musica
+
+Due brani originali in stile jazz francese, scritti per questo gioco e rilasciati in
+[CC0](MUSICA.md): *Le quattro del mattino* (valzer musette, titolo e storia) e *Pane caldo*
+(swing manouche, in cucina).
 
 ## Compilare
 
@@ -62,6 +69,8 @@ non su hardware reale.
 | `src/game.c` | Regole, movimento, collisioni, HUD |
 | `src/main.c` | Titolo e sequenza dei livelli |
 | `src/gfx.c`, `sound.c`, `save.c` | Schermo e tasti, suoni, salvataggio |
+| `src/music.c` | Riproduttore musicale |
+| `tools/make_music.py` | Spartiti: genera `src/music_data.c` (`make music`) |
 | `tools/make_tiles.py` | Disegni ASCII: genera `src/tiles.c` (`make tiles`) |
 | `tools/playtest.py` | Gioca tutta la ROM da solo in emulatore (`make test`) |
 
